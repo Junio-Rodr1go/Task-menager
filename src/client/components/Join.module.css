@@ -1,0 +1,95 @@
+.pageWrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3e8ff;
+    min-height: 86.3vh;
+    gap: 16px;
+    padding: 20px;
+}
+
+.title {
+    color: #5b21b6;
+}
+
+.FlexContainer {
+    min-width: 300px;
+    width: 100%;
+    max-width: 500px;
+    color: #5b21b6;
+    background: linear-gradient(135deg, #ffffff, #fae8ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    border-radius: 20px;
+    border: 1px solid #e9d5ff;
+    padding: 40px;
+    box-shadow: 0 4px 16px rgba(167, 100, 255, 0.12);
+}
+
+.FlexContainer input {
+    width: 100%;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: #fdf4ff;
+    border: 1px solid #d8b4fe;
+    color: #4c1d95;
+    outline: none;
+    font-size: 14px;
+}
+
+.FlexContainer input:focus {
+    border-color: #a855f7;
+}
+
+.FlexContainer input::placeholder {
+    color: #c084fc;
+}
+
+.submit {
+    color: #9333ea;
+    border: none;
+    padding: 10px;
+    background-color: transparent;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.1s ease-in;
+}
+
+.submit:hover {
+    transform: translateY(-1px);
+}
+
+.Link {
+    color: #a855f7;
+    font-size: 13px;
+    text-decoration: none;
+    align-self: flex-start;
+}
+
+.Link:hover {
+    color: #ec4899;
+    text-decoration: underline;
+}
+
+.alert {
+    color: #ec4899;
+    font-size: 13px;
+    border: 1px solid #f9a8d4;
+    background-color: #fdf2f8;
+    border-radius: 8px;
+    padding: 8px 14px;
+    align-self: stretch;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .FlexContainer {
+        padding: 24px;
+        min-width: unset;
+    }
+}

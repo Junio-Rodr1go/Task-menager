@@ -5,24 +5,27 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "start": "node src/server/server.js",
+    "start": "nodemon src/server/server.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "engines": {
-      "node": ">=20.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^2.2.2",
     "cors": "^2.8.6",
     "express": "^5.2.1",
+    "mongoose": "^9.8.0",
     "moongose": "^1.0.0",
     "nanoid": "^5.1.9",
     "nodemon": "^3.1.14",
     "react": "^19.2.4",
     "react-bootstrap-icons": "^1.11.6",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

@@ -16,3 +16,14 @@ p {
     color: #fff;
     text-align: center;
 }
+
+@media (max-width: 480px) {
+    .gridcontent {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer {
+        height: auto;
+    }
+}

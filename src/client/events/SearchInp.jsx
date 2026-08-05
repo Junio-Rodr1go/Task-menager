@@ -1,7 +1,7 @@
 import { useState, useContext } from 'react';
 import styles from './SearchInp.module.css'
 import { Search } from 'react-bootstrap-icons'
-import { useSearch } from '../context/search.jsx'
+import { useSearch } from '../context/Search.jsx'
 
 function SearchInp() {
 

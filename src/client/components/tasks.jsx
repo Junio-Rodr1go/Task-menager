@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import styles from './tasks.module.css'
+import styles from './Tasks.module.css'
 import { Check, XLg, CheckCircleFill, Clipboard2Check, PencilSquare } from 'react-bootstrap-icons'
-import { useSearch } from "../context/search";
+import { useSearch } from "../context/Search";
+import { useParams } from "react-router-dom";
 
 function Tasks() {
+    const { id } = useParams()
     const [Title, setTitle] = useState('')
     const [Text, setText] = useState('')
     const [tasks, setTasks] = useState([])
@@ -14,7 +16,6 @@ function Tasks() {
     const [TaskCreated, setTaskCreated] = useState(false)
     const [ClickCreate, setClickCreate] = useState(true)
     const { SearchText, Done, setDone } = useSearch()
-    const API = 'http://localhost:3300/tasks'
 
     function handleSubmit(e) {
         e.preventDefault()
@@ -24,13 +25,13 @@ function Tasks() {
             fetch('http://localhost:3300/create', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ Text: Text, Title: Title })
+                body: JSON.stringify({ Text: Text, Title: Title, id: id })
             })
                 .then(res => res.json())
                 .then(data => {
+                    if (data.error) return console.log(data.error)
                     setTaskCreated(true)
                     setTimeout(() => setTaskCreated(false), 2000)
-                    setTasks([...tasks, data])
                     setText('')
                     setTitle('')
                 })
@@ -71,11 +72,15 @@ function Tasks() {
     }, [Edit])
 
     useEffect(() => {
-        fetch(API)
+        fetch("http://localhost:3300/tasks", {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id })
+        })
             .then(json => json.json())
             .then(data => setTasks(data))
             .catch(err => console.log('Erro ao consultar a API:', err))
-    }, [])
+    }, [TaskCreated])
 
     return (
         <div className={styles.background} >
@@ -85,11 +90,9 @@ function Tasks() {
                         setClickCreate(!ClickCreate)
                     }} />
                 </div>
-                <div>
-
+                <div style={{width: '60%', minWidth: '300px'}}>
 
                     {
-
                         (!ClickCreate) && (
                             !TaskCreated ? (
                                 <div className={styles.createForm} >

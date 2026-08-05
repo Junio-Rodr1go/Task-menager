@@ -1,11 +1,12 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import SearchInp from '../events/SearchInp.jsx'
 import { Search } from 'react-bootstrap-icons'
 import Check from '../events/check.jsx'
-import styles from './navBar.module.css'
-import { useSearch } from '../context/search.jsx'
+import styles from './NavBar.module.css'
+import { useSearch } from '../context/Search.jsx'
 
-function NavBar() {
+function NavBar({ account = true }) {
 
     const [Open, setOpen] = useState(false)
     const { Done } = useSearch()
@@ -14,11 +15,16 @@ function NavBar() {
     return (
         <>
             <div className={styles.navbar}>
-                <div className={styles.gridcontent}>
-                    <SearchInp />
-                    <div onClick={() => setOpen(!Open)}>
-                        <Check />
-                    </div>
+                <div className={styles.flexcontent}>
+                    <Link className={styles.logo} to='/'> OverTask </Link>
+                    {account && (
+                        <>
+                            <SearchInp />
+                            <div onClick={() => setOpen(!Open)}>
+                                <Check />
+                            </div>
+                        </>
+                    )}
                 </div>
             </div>
 

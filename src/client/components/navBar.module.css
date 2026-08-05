@@ -7,9 +7,9 @@
     box-shadow: 0 2px 12px rgba(168, 85, 247, 0.25);
 }
 
-.gridcontent {
-    display: grid;
-    grid-template-columns: 10fr 1fr;
+.flexcontent {
+    display: flex;
+    gap: 200px;
 }
 
 .done {
@@ -53,11 +53,20 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
 }
 
 .title {
     margin: 20px 0 20px 0;
     color: #5b21b6;
+}
+
+.logo {
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 900;
 }
 
 .inputcontent {
@@ -73,16 +82,42 @@
 .bar {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     border: solid 1px #c084fc;
-    width: 25vw;
+    width: 70%;
     min-width: 200px;
     border-radius: 10px;
     background-color: white;
     padding: 10px;
 }
 
-.flexcontent {  
+.bar input {
+    outline: none;
+    border: none;
+}
+
+.flexcontent {
     display: flex;
     justify-content: center;
     align-items: center;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .done {
+        width: 100vw;
+        min-width: unset;
+    }
+
+    .doneTask {
+        width: 85vw;
+    }
+
+    .bar {
+        width: 70vw;
+    }
+
+    .flexcontent {
+        gap: 20px;
+    }
 }
