@@ -42,13 +42,13 @@ app.post('/register', async (req, res) => {
         const exists = await users.findOne({username: username})
         const regex = /^[a-zA-Z0-9À-ÿ]+$/
         
-        if(password.length < 6 || username.length > 15 || !regex.test(username)) res.status(400).json({ error: true })
-        if(exists) res.status(400).json({ error: true, message: "Usuário já existe!" })
+        if(password.length < 6 || username.length > 15 || !regex.test(username)) return res.status(400).json({ error: true })
+        if(exists) return res.status(400).json({ error: true, message: "Usuário já existe!" })
 
         // Criptografa a senha antes de salvar, o número 10 é o custo do hash
         const hashed = await bcrypt.hash(password, 10)
         const data = await users.create({ username: username, password: hashed })
-        res.json(data.id)
+        res.json(data._id.toString())
 
     } catch(err) {
         res.status(400).json({ error: 'Não foi possível criar usuário!' })
