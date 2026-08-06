@@ -47,7 +47,7 @@ app.post('/register', async (req, res) => {
         // Criptografa a senha antes de salvar, o número 10 é o custo do hash
         const hashed = await bcrypt.hash(password, 10)
         const data = await users.create({ username: username, password: hashed })
-        res.json(data._id.toString())
+        res.json(data._id)
 
     } catch(err) {
         res.status(400).json({ error: 'Não foi possível criar usuário!' })
