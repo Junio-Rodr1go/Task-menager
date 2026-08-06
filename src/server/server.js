@@ -6,6 +6,7 @@ import bodyParser from 'body-parser'
 
 // Express: framework que facilita a criação de servidores e rotas HTTP no Node.js
 import express from 'express'
+import cors from 'cors'
 
 // Importa o model Tasks e Users, que representa a coleção de tarefas e usuários no MongoDB
 import tasks from './models/tasks.js'
@@ -27,6 +28,7 @@ mongoose.connect(process.env.MONGO_URI).then(() => {
     console.log('Erro ao conectar no banco: ' + err)
 })
 
+app.use(cors({ origin: '*', methods: ['GET', 'POST', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type'] }))
 app.use(express.static('.'))
 // Permite receber dados de formulários HTML (application/x-www-form-urlencoded)
 app.use(bodyParser.urlencoded({ extended: true }))
