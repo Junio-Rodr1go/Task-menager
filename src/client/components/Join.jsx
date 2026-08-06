@@ -4,7 +4,7 @@ import { Link, Routes, Route } from 'react-router-dom'
 
 function Join() {
 
-    const API = 'http://localhost:3300/register'
+    const API = 'https://overtaskbackend.onrender.com/register'
 
     const [Username, setUsername] = useState('')
     const [Password, setPassword] = useState('')
@@ -53,7 +53,7 @@ function Join() {
                 .then(res => res.json())
                 .then(data => {
                     if (!data.error) {
-                        window.location.href = `http://localhost:5173/Dashboard/${data}`
+                        window.location.href = `https://overtaskbackend.onrender.com/Dashboard/${data}`
                     } else console.log(data.message)
                 })
                 .catch(err => console.log('Erro ao se conectar com a API:', err))

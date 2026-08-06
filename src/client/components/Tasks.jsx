@@ -22,7 +22,7 @@ function Tasks() {
 
         if (Title.trim() !== '' && Text.trim() !== '') {
 
-            fetch('http://localhost:3300/create', {
+            fetch('https://overtaskbackend.onrender.com/create', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ Text: Text, Title: Title, id: id })
@@ -41,7 +41,7 @@ function Tasks() {
     }
 
     function handleEdit(task) {
-        fetch('http://localhost:3300/Edit', {
+        fetch('https://overtaskbackend.onrender.com/Edit', {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(task)
@@ -54,7 +54,7 @@ function Tasks() {
     }
 
     function handleDelete(task) {
-        fetch('http://localhost:3300/delete', {
+        fetch('https://overtaskbackend.onrender.com/delete', {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id: task._id })
@@ -72,7 +72,7 @@ function Tasks() {
     }, [Edit])
 
     useEffect(() => {
-        fetch("http://localhost:3300/tasks", {
+        fetch("https://overtaskbackend.onrender.com/tasks", {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id: id })

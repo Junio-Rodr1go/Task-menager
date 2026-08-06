@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 
 function Forms() {
 
-    const API = 'http://localhost:3300/users'
+    const API = 'https://overtaskbackend.onrender.com/users'
 
     const [Username, setUsername] = useState('')
     const [Password, setPassword] = useState('')
@@ -43,7 +43,7 @@ function Forms() {
                     setTimeout(() => setCaracterErr(false), 2000)
                 } else {
                     if (!data.error) {
-                        window.location.href = `http://localhost:5173/Dashboard/${data}`
+                        window.location.href = `https://overtaskbackend.onrender.com/Dashboard/${data}`
                     }
                     else {
                         if (data.message == "Senha incorreta!") {
