@@ -29,7 +29,6 @@ mongoose.connect(process.env.MONGO_URI).then(() => {
 })
 
 app.use(cors({ origin: '*', methods: ['GET', 'POST', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type'] }))
-app.use(express.static('.'))
 // Permite receber dados de formulários HTML (application/x-www-form-urlencoded)
 app.use(bodyParser.urlencoded({ extended: true }))
 // Permite receber dados no formato JSON no corpo da requisição
